@@ -1,4 +1,4 @@
-const cacheName='ainabody-v1'
+const cacheName='ainabody-v2'
 const shell=['./','index.html','manifest.json','icon.png']
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(shell.map(path=>new Request(path,{cache:'reload'})))).then(()=>self.skipWaiting()))

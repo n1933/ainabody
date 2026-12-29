@@ -132,6 +132,12 @@ body{touch-action:pan-y pinch-zoom;overscroll-behavior-x:none}
 #info,.m{letter-spacing:1.4px}
 #goal{line-height:1.6}
 #list select{white-space:nowrap;font-size:17px}
+#addExercise{display:block;width:100%;margin:12px 0;padding:13px;border:1px dashed var(--ac);color:var(--ac);border-radius:14px;font-size:15px}
+.customLink{font-size:13px;padding:8px 14px 8px 0;color:var(--ac)}
+#exerciseForm label{display:block;margin:12px 0;color:var(--mu);font-size:14px}
+#exerciseForm select,#exerciseForm input{display:block;text-align:left;margin-top:6px;padding:11px 22px 11px 10px;background-color:var(--bg);border:1px solid var(--ln);border-radius:10px;font-size:16px}
+#errorName{color:var(--bad)}
+#editor{max-height:88dvh;overflow-y:auto}
 </style>
 </head>
 <body>
@@ -144,16 +150,16 @@ body{touch-action:pan-y pinch-zoom;overscroll-behavior-x:none}
 <div id="bkbar" class="bk" hidden><span id="bktx"></span><div class="btns"><button class="chip on" id="bknow">Сохранить копию</button><button class="chip" id="bklater">Позже</button></div></div>
 <div class="tabs" id="tabs"></div><div id="hero"><svg viewBox="0 0 220 185" stroke="#ffac64" stroke-width=".95" fill="none"><path d="M 108 -20 C 221 88 10 20 49 210" opacity="0.93"/><path d="M 110 -20 C 222.1 89.5 12 23 52 210" opacity="0.90"/><path d="M 112 -20 C 223.2 91 14 26 55 210" opacity="0.88"/><path d="M 114 -20 C 224.3 92.5 16 29 58 210" opacity="0.85"/><path d="M 116 -20 C 225.4 94 18 32 61 210" opacity="0.82"/><path d="M 118 -20 C 226.5 95.5 20 35 64 210" opacity="0.79"/><path d="M 120 -20 C 227.6 97 22 38 67 210" opacity="0.77"/><path d="M 122 -20 C 228.7 98.5 24 41 70 210" opacity="0.74"/><path d="M 124 -20 C 229.8 100 26 44 73 210" opacity="0.71"/><path d="M 126 -20 C 230.9 101.5 28 47 76 210" opacity="0.69"/><path d="M 128 -20 C 232 103 30 50 79 210" opacity="0.66"/><path d="M 130 -20 C 233.1 104.5 32 53 82 210" opacity="0.63"/><path d="M 132 -20 C 234.2 106 34 56 85 210" opacity="0.60"/><path d="M 134 -20 C 235.3 107.5 36 59 88 210" opacity="0.58"/><path d="M 136 -20 C 236.4 109 38 62 91 210" opacity="0.55"/><path d="M 138 -20 C 237.5 110.5 40 65 94 210" opacity="0.52"/><path d="M 140 -20 C 238.6 112 42 68 97 210" opacity="0.50"/><path d="M 142 -20 C 239.7 113.5 44 71 100 210" opacity="0.47"/><path d="M 144 -20 C 240.8 115 46 74 103 210" opacity="0.44"/><path d="M 146 -20 C 241.9 116.5 48 77 106 210" opacity="0.42"/><path d="M 148 -20 C 243 118 50 80 109 210" opacity="0.39"/><path d="M 150 -20 C 244.1 119.5 52 83 112 210" opacity="0.36"/><path d="M 152 -20 C 245.2 121 54 86 115 210" opacity="0.33"/><path d="M 154 -20 C 246.3 122.5 56 89 118 210" opacity="0.31"/><path d="M 156 -20 C 247.4 124 58 92 121 210" opacity="0.28"/><path d="M 158 -20 C 248.5 125.5 60 95 124 210" opacity="0.31"/><path d="M 160 -20 C 249.6 127 62 98 127 210" opacity="0.33"/><path d="M 162 -20 C 250.7 128.5 64 101 130 210" opacity="0.36"/><path d="M 164 -20 C 251.8 130 66 104 133 210" opacity="0.39"/><path d="M 166 -20 C 252.9 131.5 68 107 136 210" opacity="0.42"/><path d="M 168 -20 C 254 133 70 110 139 210" opacity="0.44"/><path d="M 170 -20 C 255.1 134.5 72 113 142 210" opacity="0.47"/><path d="M 172 -20 C 256.2 136 74 116 145 210" opacity="0.50"/><path d="M 174 -20 C 257.3 137.5 76 119 148 210" opacity="0.52"/><path d="M 176 -20 C 258.4 139 78 122 151 210" opacity="0.55"/><path d="M 178 -20 C 259.5 140.5 80 125 154 210" opacity="0.58"/><path d="M 180 -20 C 260.6 142 82 128 157 210" opacity="0.60"/><path d="M 182 -20 C 261.7 143.5 84 131 160 210" opacity="0.63"/><path d="M 184 -20 C 262.8 145 86 134 163 210" opacity="0.66"/><path d="M 186 -20 C 263.9 146.5 88 137 166 210" opacity="0.69"/><path d="M 188 -20 C 265 148 90 140 169 210" opacity="0.71"/><path d="M 190 -20 C 266.1 149.5 92 143 172 210" opacity="0.74"/><path d="M 192 -20 C 267.2 151 94 146 175 210" opacity="0.77"/><path d="M 194 -20 C 268.3 152.5 96 149 178 210" opacity="0.79"/><path d="M 196 -20 C 269.4 154 98 152 181 210" opacity="0.82"/><path d="M 198 -20 C 270.5 155.5 100 155 184 210" opacity="0.85"/><path d="M 200 -20 C 271.6 157 102 158 187 210" opacity="0.88"/><path d="M 202 -20 C 272.7 158.5 104 161 190 210" opacity="0.90"/><path d="M 204 -20 C 273.8 160 106 164 193 210" opacity="0.93"/></svg><div id="info"></div><h1 id="title"></h1><p class="sub" id="sub"></p><div id="done"></div><div id="rail"></div></div><div id="goal"></div><button id="advice" class="up" hidden></button>
 <div id="list"></div>
-<button class="save" id="save">Сохранить тренировку</button>
+<button id="addExercise" class="chip">＋ Добавить упражнение</button><button class="save" id="save">Сохранить тренировку</button>
 <button class="chip" id="clear">Очистить черновик дня</button></section><section id="journal" hidden><h1>Журнал</h1><div id="hist"></div></section>
-<section id="settings" hidden><h1>Настройки</h1><article class="ex"><div class="m">Full Body · объём за неделю</div><div class="btns"><button class="chip" id="wk"></button></div><p class="tip">При переходе на полный объём сохрани рабочие веса. День Г не входит в расчёт.</p></article>
+<section id="settings" hidden><h1>Настройки</h1><article class="ex"><div class="m">Full Body · дни А и Б</div><div class="btns"><button class="chip" id="wk"></button></div><p class="tip">При переходе на полный объём сохрани рабочие веса. А и Б — основные дни. День В — по желанию. Дополнительные карточки учитываются в плане, но для проверки восстановления достаточно четырёх основных в каждом дне А и Б.</p></article>
 <article class="ex"><div class="m">Восстановление</div><h2 id="status"></h2><p id="report"></p><button id="check" class="save">Ответить на 3 вопроса</button><details><summary>Как проходит проверка</summary><p class="tip">Через 14 дней с первой тренировки на текущем объёме. За 21 день нужно закрыть каждый основной день дважды, выполнив все подходы. Засчитывается одно занятие за дату.</p><p class="tip">В последнем цикле проверяем нижнюю границу повторов. Сравниваем одинаковые упражнения в те же дни при тех же весах. Потеря двух и более повторов за упражнение в двух упражнениях — повод отложить прибавку. Самочувствие оцениваешь ты. Повторная проверка через 7 дней. Объём меняется вручную.</p></details><div id="previous"></div></article><p class="tip">Отмечай только рабочие подходы. После ввода повторов коснись галочки для запуска отдыха. Длительность меняется вверху экрана.</p>
 <details><summary>Данные и резервная копия</summary>
 <p class="sub" style="margin-top:8px">Копия переносит веса, замены упражнений и историю на другое устройство.</p>
 <div class="btns"><button class="chip" id="bk">Сохранить копию</button><button class="chip" id="rs">Загрузить копию</button><button class="chip" id="csv">Скачать лог (CSV)</button></div>
 <p class="tip">CSV из старого дневника добавится к истории без изменения плана. Проверяй единицы веса перед сравнением.</p><button class="chip" id="addcsv">Добавить CSV</button><input type="file" id="log" accept=".csv,text/csv" hidden>
 <input type="file" id="imp" accept=".json,application/json" hidden>
-</details><p class="tip">Листай влево и вправо для смены раздела. Дни тренировки выбирай кнопками А–Г.</p><p class="tip">AINABODY · 1.0 · Данные на устройстве</p></section>
+</details><p class="tip">Листай влево и вправо для смены раздела. Дни тренировки выбирай кнопками А–В.</p><p class="tip">AINABODY · 1.1 · Данные на устройстве</p></section>
 </div>
 <div id="toast" role="status"></div>
 <script>
@@ -245,28 +251,47 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const L={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}};
 const P={
- A:['Ягодицы · ноги · верх тела',[
-  ['glute',3,'thrust'],['wide',2,'lat'],['quad',3,'legpress',10,15],
-  ['chest',2,'hammer'],['ham',2,'curlleg',10,15],['side',2,'raise',10,15]]],
- B:['Задняя поверхность бедра · спина · плечи',[
-  ['hinge',3,'rdl',8,10],['thick',3,'row'],['single',2,'bulg'],
-  ['press',2,'dbpress'],['abduct',2,'abduction'],['core',2,'abs']]],
- C:['Ноги · ягодицы · грудь · спина',[
-  ['quad',3,'hack'],['upch',3,'incdb'],['glute',2,'thrust'],
-  ['wide',2,'lat'],['hinge',2,'hyper',10,15],['abduct',2,'abduction']]],
- G:['Восстановление · икры по желанию',[['calves',2,'calf']]]
-};
-const volume=light=>['A','B','C'].flatMap(k=>P[k][1]).reduce((sum,[,n])=>sum+(light?Math.min(n,2):n),0)
+ A:['Ягодицы · квадрицепсы · спина · плечи',[
+  ['glute',3,'thrust'],['wide',2,'lat'],['quad',3,'legpress',10,15],['side',2,'raise',10,15]]],
+ B:['Ноги · спина · ягодицы',[
+  ['single',3,'bulg'],['thick',2,'row'],['hinge',3,'hyper',10,15],['abduct',2,'abduction']]],
+ C:['По желанию · ягодицы · плечи · пресс',[
+  ['glute',2,'thrust'],['press',2,'dbpress'],['ham',2,'curlleg',10,15],['core',2,'abs']]]
+}
+const cards=d=>P[d][1].concat(st.extra[d]||[])
+const volume=(light,days=['A','B'])=>days.flatMap(cards).reduce((sum,[,n])=>sum+(light?Math.min(n,2):n),0)
 const day=86400000, fmt=n=>String(n).replace('.',','), date=t=>new Date(t).toLocaleDateString('sv-SE')
-const fresh=()=>({w:{},sel:{},custom:{},steps:{},body:{},week1:true})
+const fresh=()=>({w:{},sel:{},custom:{},steps:{},body:{},week1:true,extra:{}})
 const storageKey='ainabody_v1'
-let st,hist,draft,cur=({1:'A',3:'B',5:'C',6:'G'})[new Date().getDay()]||'A',metric='',page=30
+let st,hist,draft,cur='A',metric='',page=30
 function load(data){
  st=Object.assign(fresh(),data.st)
  hist=data.hist;draft=data.draft||{}
+ if(!st.compact){
+  // Remap replacements by movement, never by the old position alone.
+  const positions={A:[0,1,2,null,null,3],B:[2,1,0,null,3,null],C:[null,null,0,null,null,null],G:[null]}
+  const prior=st.sel;st.sel={}
+  for(const [d,indices] of Object.entries(positions)){
+   const k='p'+d,dr=draft[k]||{},next={}
+   for(const [oldCode,entry] of Object.entries(dr)){
+    const [oldIndex,...rest]=oldCode.split('_'),id=rest.join('_'),i=indices[oldIndex]
+    if(i!=null&&id!=='rdl'&&!(d==='B'&&oldIndex==='0'&&entry.rows?.length>2)){
+     next[i+'_'+id]=entry
+     if(!prior[k+oldIndex])st.sel[k+i]=id
+    }else (st.archived??=[]).push({d,id,entry})
+   }
+   indices.forEach((i,j)=>{if(i!=null&&prior[k+j])st.sel[k+i]=prior[k+j]})
+   draft[k]=next
+  }
+  st.compact=true
+  if(hist.length)st.phaseStart=Date.now()
+ }
  metric=''
 }
 load(L.get(storageKey)||{st:fresh(),hist:[]})
+const lastDay=hist.find(h=>h.compact&&['A','B'].includes(h.day))
+cur=lastDay?.day==='A'?'B':'A'
+persist()
 function toast(m){const el=$('toast');el.textContent=m;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',4500)}
 const pack=()=>JSON.stringify({app:'ainabody',v:1,st,hist,draft})
 function persist(){
@@ -288,14 +313,15 @@ const records=id=>hist.flatMap(h=>h.items.filter(i=>i.id===id).map(i=>({ts:h.ts,
 const line=sets=>esc(sets.map(s=>(s.w==null?'':fmt(s.w)+'×')+s.r).join(' · '))
 const number=v=>v==null||String(v).trim()===''?null:Number(String(v).replace(',','.'))
 function entries(){
- return P[cur][1].map(([slot,n,def,min,max],i)=>{
+ return cards(cur).map(([slot,n,def,min,max,customUid],i)=>{
+ const uid=customUid??i
  const pool=S[slot][3].concat((st.custom[slot]||[]).map(x=>x.id))
- const id=st.sel[key()+i]||def, code=i+'_'+id, d=draft[key()]?.[code]||{}
+ const id=st.sel[key()+uid]||def, code=uid+'_'+id, d=draft[key()]?.[code]||{}
  const count=st.week1?Math.min(n,2):n, lo=id==='plank'?20:min||S[slot][1],hi=id==='plank'?40:max||S[slot][2]
  const weight=st.w[id]??initial[id]??null
  const step=st.steps[id]??X[id]?.[2]??2.5
  const rows=Array.from({length:count},(_,j)=>({r:Array.isArray(d)?d[j]:d.rows?.[j]?.r,w:d.rows?.[j]?.w??weight}))
- return {id,i,code,slot,pool,count,lo,hi,weight,step,rows,rir:d.rir??''}
+ return {id,i,uid,extra:i>=P[cur][1].length,code,slot,pool,count,lo,hi,weight,step,rows,rir:d.rir??''}
  })
 }
 function render(){
@@ -307,11 +333,13 @@ function render(){
  $('bktx').textContent='Сохрани резервную копию журнала'
  $('title').textContent='День '+NM[cur]
  $('sub').textContent=P[cur][0]
- $('goal').textContent=(st.week1?'По 2 подхода · ' + volume(true) + ' в неделю':'Полный объём · ' + volume(false) + ' в неделю')+' · '+(st.week1?'2–3':'1–2')+' повтора в запасе'
- $('list').innerHTML=entries().map(({id,i,slot,pool,count,lo,hi,weight,step,rows,rir})=>{
+ $('goal').textContent=(cur==='C'?'Дополнительный день':'Дни А + Б')+' · '+volume(st.week1,cur==='C'?['C']:['A','B'])+' подх. · запас '+(st.week1?'2–3':'1–2')+' повт.'
+ $('list').innerHTML=entries().map(({id,i,extra,slot,pool,count,lo,hi,weight,step,rows,rir})=>{
  const prev=records(id)[0]
  return `<article class="ex"><div class="m">${S[slot][0]} · ${count} × ${lo}–${hi}${id==='plank'?' с':''}</div>
- <select aria-label="Упражнение" data-swap="${i}">${pool.map(x=>`<option value="${esc(x)}" ${id===x?'selected':''}>${esc(nameOf(x))}</option>`).join('')}<option value="+">+ Добавить своё…</option></select>
+ <select aria-label="Упражнение" data-swap="${i}">${pool.map(x=>`<option value="${esc(x)}" ${id===x?'selected':''}>${esc(nameOf(x))}</option>`).join('')}<option value="+">Ввести своё название…</option></select>
+ <button class="customLink" data-replace="${i}">Заменить на своё</button>
+ ${extra?'<button class="customLink" data-remove="'+i+'">Убрать из дня</button>':''}
  <p class="tip">${prev?'Было '+date(prev.ts)+' · '+line(prev.sets)+(prev.rir!=null?' · запас '+prev.rir:''):'Первая запись · подбери вес с запасом'}</p>
  <div class="setline"><span>№</span><span>кг</span><span>${id==='plank'?'секунды':['reverse','stepup','bulg','cableleg'].includes(id)?'на сторону':'повторы'}</span><span></span></div>
  ${rows.map((s,j)=>`<div class="setline"><span>${j+1}</span><input aria-label="Вес ${j+1}" inputmode="decimal" data-i="${i}" data-j="${j}" data-field="w" value="${esc(s.w??'')}" placeholder="—"><input aria-label="Повторы ${j+1}" inputmode="numeric" data-i="${i}" data-j="${j}" data-field="r" value="${esc(s.r??'')}" placeholder="${lo}–${hi}"><button data-finish="${i}_${j}" aria-label="Запустить отдых" id="ok${i}_${j}">✓</button></div>`).join('')}
@@ -323,6 +351,7 @@ function render(){
  }).join('')
  feedback()
  $('hist').innerHTML=hist.slice(0,page).map((h,index)=>`<div class="h"><b>${date(h.ts)} · ${esc(NM[h.day]||h.day)}</b>${h.items.map(i=>esc(nameOf(i.id))+' · '+line(setsOf(i))+(i.rir!=null?' · запас '+i.rir:'')+(i.next!=null?' → '+fmt(i.next)+' кг':'')).join('<br>')}<br><button class="chip" data-edit="${index}">Изменить</button></div>`).join('')+(hist.length>page?'<button class="chip" id="more">Ещё</button>':'')||'Пока пусто'
+ if(st.archived?.length)$('hist').insertAdjacentHTML('afterbegin','<details class="ex"><summary>Черновики прежнего плана</summary>'+st.archived.map(({d,id,entry})=>esc(NM[d])+' · '+esc(nameOf(id))+' · '+line((entry.rows||[]).filter(s=>s?.r))).join('<br>')+'</details>')
  if(!$('progress').hidden)stats()
 }
 function assess(e){
@@ -384,13 +413,9 @@ document.addEventListener('change',({target:t})=>{
  const {swap,plan:p,step}=t.dataset
  if(t.id==='metric'){metric=t.value;stats();return}
  if(swap!=null){
- const e=entries()[swap];let v=t.value
- if(v==='+'){
- const n=prompt('Название упражнения')?.trim()
- if(!n)return render()
- v='c'+Date.now();(st.custom[e.slot]??=[]).push({id:v,n})
- }
- st.sel[key()+swap]=v
+ const e=entries()[swap],v=t.value
+ if(v==='+'){t.value=e.id;openExercise(+swap);return}
+ st.sel[key()+e.uid]=v
  }else if(p!=null||step!=null){
  const e=entries()[p??step],v=number(t.value)
  if(!Number.isFinite(v)||v<0||v>2000){toast('Проверь число');return render()}
@@ -403,6 +428,67 @@ document.addEventListener('change',({target:t})=>{
  }else return
  persist();render()
 })
+function openExercise(index=null){
+ const current=index==null?null:entries()[index]
+ const dialog=$('editor')
+ const slots=Object.keys(S).filter(k=>!['chest','upch'].includes(k))
+ dialog.innerHTML=`<form id="exerciseForm">
+ <h2>${current?'Заменить упражнение':'Добавить в день '+NM[cur]}</h2>
+ ${current?'<p class="tip">Вместо «'+esc(nameOf(current.id))+'» · '+S[current.slot][0]+'</p>':'<label>Группа мышц<select id="group">'+slots.map(k=>'<option value="'+k+'">'+esc(S[k][0]+({glute:' · мост',abduct:' · отведение',ham:' · сгибание',hinge:' · наклон'}[k]||''))+'</option>').join('')+'</select></label>'}
+ <label>Название упражнения<input id="exerciseName" maxlength="80" autocomplete="off" placeholder="Например, присед с гантелью"></label>
+ ${current?'':'<label>Или выбери из списка<select id="known"></select></label>'}
+ <p id="errorName" role="alert"></p>
+ <button class="save" type="submit">${current?'Заменить':'Добавить упражнение'}</button>
+ <button type="button" class="chip" id="cancelAdd">Отмена</button></form>`
+ const field=$('exerciseName')
+ const group=()=>current?current.slot:$('group').value
+ if(!current){
+  const populate=()=>{
+   const ids=S[group()][3].concat((st.custom[group()]||[]).map(x=>x.id))
+   $('known').innerHTML='<option value="">Своё название</option>'+ids.map(id=>'<option value="'+esc(id)+'">'+esc(nameOf(id))+'</option>').join('')
+  }
+  populate();$('group').onchange=populate
+  field.oninput=()=>{$('known').value=''}
+  $('known').onchange=()=>{if($('known').value)field.value=''}
+ }
+ $('cancelAdd').onclick=()=>dialog.close()
+ $('exerciseForm').onsubmit=event=>{
+  event.preventDefault()
+  const slot=group(),n=field.value.trim()
+  const fail=text=>{$('errorName').textContent=text;field.focus()}
+  const known=S[slot][3].concat((st.custom[slot]||[]).map(c=>c.id))
+  let id=n?known.find(x=>nameOf(x).toLowerCase()===n.toLowerCase()):$('known')?.value
+  if(!id&&!n)return fail('Введи название упражнения')
+  if(entries().some(e=>e.id===id||n&&nameOf(e.id).toLowerCase()===n.toLowerCase()))return fail('Это упражнение уже есть в этом дне')
+  const before=pack()
+  if(!id){
+   id='c'+Date.now()
+   ;(st.custom[slot]??=[]).push({id,n})
+  }
+  if(current)st.sel[key()+current.uid]=id
+  else st.extra[cur]=[...(st.extra[cur]||[]),[slot,2,id,null,null,'x'+Date.now()]]
+  if(!persist()){load(JSON.parse(before));return}
+  dialog.close();render()
+  const target=$('list').children[index??entries().length-1]
+  target.scrollIntoView({block:'center'})
+  toast(current?'Упражнение заменено':'Добавлено в день '+NM[cur])
+ }
+ dialog.showModal();field.focus()
+}
+$('addExercise').onclick=()=>openExercise()
+document.addEventListener('click',({target:t})=>{
+ if(t.dataset.replace!=null)openExercise(+t.dataset.replace)
+ if(t.dataset.remove!=null){
+  const e=entries()[+t.dataset.remove]
+  if(!e.extra||!confirm('Убрать «'+nameOf(e.id)+'» из дня '+NM[cur]+' вместе с черновиком? История сохранится.'))return
+  st.extra[cur]=st.extra[cur].filter(x=>x[5]!==e.uid)
+  delete st.sel[key()+e.uid]
+  const dr=draft[key()]||{}
+  for(const k of Object.keys(dr))if(k.startsWith(e.uid+'_'))delete dr[k]
+  persist();render()
+ }
+})
+
 $('training').onclick=()=>show(false)
 $('stats').onclick=()=>show(true)
 $('wk').onclick=()=>{
@@ -424,7 +510,7 @@ $('save').onclick=()=>{
  if(i.next!=null)st.w[i.id]=i.next
  else if(w!=null&&i.sets.every(s=>s.w===w))st.w[i.id]=w
  }
- hist.unshift({ts:Date.now(),day:cur,items,plan:true});delete draft[key()]
+ hist.unshift({ts:Date.now(),day:cur,items,plan:true,compact:true});delete draft[key()]
  startRest(0);const ok=persist();render();scrollTo(0,0);if(ok)toast('Сохранено · '+items.length+' упр.')
 }
 function graph(values){
@@ -660,15 +746,15 @@ function summary(){
 }
 // Count distinct training dates in this volume phase. Old imports lack plan metadata.
 function review(now=Date.now()){
- const days=['A','B','C'], groups={A:[],B:[],C:[]},used=new Set()
+ const days=['A','B'], groups={A:[],B:[]},used=new Set()
  const delta=ts=>(Date.parse(date(now))-Date.parse(date(ts)))/day
- const phase=hist.filter(h=>h.plan===true&&days.includes(h.day)&&h.ts>(st.phaseStart||0)&&h.ts<=now)
+ const phase=hist.filter(h=>h.compact&&days.includes(h.day)&&h.ts>(st.phaseStart||0)&&h.ts<=now)
  const start=phase.at(-1)?.ts
  for(const h of phase){
   if(delta(h.ts)>=21||used.has(date(h.ts)))continue
-  if(h.items.length!==P[h.day][1].length||!h.items.every((it,i)=>{
+  if(h.items.length<P[h.day][1].length||!h.items.slice(0,P[h.day][1].length).every((it,i)=>{
    const target=st.week1?2:P[h.day][1][i][1]
-   return it.count===target&&setsOf(it).length===target
+   return it.slot===P[h.day][1][i][0]&&it.count===target&&setsOf(it).length===target
   }))continue
   used.add(date(h.ts))
   if(groups[h.day].length<2)groups[h.day].push(h)
@@ -679,14 +765,14 @@ function review(now=Date.now()){
  const last=st.checks?.[0]
  if(last&&last.ts>(st.phaseStart||0)&&delta(last.ts)<7&&last.volume===st.week1)
   return {progress,msg:last.result+' До новой проверки '+(7-delta(last.ts))+' дн.'}
- if(count<6||remaining)return {progress,msg:'Нужны по две полные тренировки А, Б и В за последние 21 день.'+(remaining?' До первой проверки минимум '+remaining+' дн.':'')}
+ if(count<4||remaining)return {progress,msg:'Нужны по две полные тренировки А и Б за последние 21 день.'+(remaining?' До первой проверки минимум '+remaining+' дн.':'')}
  const latest=days.map(k=>groups[k][0])
- const missed=latest.flatMap(h=>h.items.filter(it=>setsOf(it).some(s=>s.r<it.lo)))
+ const missed=latest.flatMap(h=>h.items.slice(0,P[h.day][1].length).filter(it=>setsOf(it).some(s=>s.r<it.lo)))
  const drops=[]
  let comparisons=0
  for(const k of days){
   const [a,b]=groups[k]
-  a.items.forEach((it,i)=>{
+  a.items.slice(0,P[k][1].length).forEach((it,i)=>{
    const prev=b.items[i],sets=setsOf(it),old=setsOf(prev)
    if(it.id!==prev.id||!sets.every((s,j)=>s.w===old[j].w))return
    comparisons++
@@ -722,7 +808,7 @@ $('check').onclick=()=>{
   for(const b of btn.parentElement.children)b.classList.toggle('on',b===btn)
   if(answers.includes(null))return
   const ok=answers.every(Boolean)&&!r.issues.length
-  result=!answers[2]?'Не повышай нагрузку. Прекрати болезненное движение и обсуди боль со специалистом.':ok?(st.week1?'Можно перейти на ' + volume(false) + ' подхода в настройках. Веса пока сохрани.':'Оставь ' + volume(false) + ' подхода. Дальше отслеживай прогресс по упражнениям.'):(st.week1?'Оставь ' + volume(true) + ' подходов ещё на неделю.':'Не добавляй подходы. При усталости рассмотри облегчённую неделю.')
+  result=!answers[2]?'Не повышай нагрузку. Прекрати болезненное движение и обсуди боль со специалистом.':ok?(st.week1?'Можно перейти на ' + volume(false) + ' подх. за А и Б в настройках. Веса пока сохрани.':'Оставь ' + volume(false) + ' подх. за А и Б. Дальше отслеживай прогресс по упражнениям.'):(st.week1?'Оставь ' + volume(true) + ' подх. за А и Б ещё на неделю.':'Не добавляй подходы. При усталости рассмотри облегчённую неделю.')
   $('decision').textContent=result
   $('recordCheck').disabled=false
  })
